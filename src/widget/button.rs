@@ -13,6 +13,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # mod iced { pub mod widget { pub use iced_widget::*; } }
 //! # pub type State = ();
 //! # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -23,8 +24,8 @@
 //!     ButtonPressed,
 //! }
 //!
-//! fn view(state: &State) -> Element<'_, Message> {
-//!     button("Press me!").on_press(Message::ButtonPressed).into()
+//! fn view(state: &State) -> impl Widget<Message> {
+//!     button("Press me!").on_press(Message::ButtonPressed)
 //! }
 //! ```
 use crate::core::border::{self, Border};
@@ -37,13 +38,14 @@ use crate::core::renderer;
 use crate::core::theme::palette;
 use crate::core::touch;
 use crate::core::widget;
+use crate::core::widget::Meta;
 use crate::core::widget::Operation;
 use crate::core::widget::operation;
 use crate::core::widget::tree::{self, Tree};
 use crate::core::window;
 use crate::core::{
-    Background, Color, Element, Event, Layout, Length, Padding, Rectangle,
-    Shadow, Shell, Size, Theme, Vector, Widget,
+    Background, Color, Event, Layout, Length, Padding, Rectangle, Shadow,
+    Shell, Size, Theme, Vector, Widget,
 };
 use crate::widget::focus;
 
@@ -59,6 +61,7 @@ use crate::widget::focus;
 ///
 /// # Example
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } }
 /// # pub type State = ();
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -69,8 +72,8 @@ use crate::widget::focus;
 ///     ButtonPressed,
 /// }
 ///
-/// fn view(state: &State) -> Element<'_, Message> {
-///     button("Press me!").on_press(Message::ButtonPressed).into()
+/// fn view(state: &State) -> impl Widget<Message> {
+///     button("Press me!").on_press(Message::ButtonPressed)
 /// }
 /// ```
 ///
@@ -78,6 +81,7 @@ use crate::widget::focus;
 /// be disabled:
 ///
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } }
 /// # pub type State = ();
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -88,16 +92,19 @@ use crate::widget::focus;
 ///     ButtonPressed,
 /// }
 ///
-/// fn view(state: &State) -> Element<'_, Message> {
-///     button("I am disabled!").into()
+/// fn view(state: &State) -> impl Widget<Message> {
+///     button("I am disabled!")
 /// }
 /// ```
-pub struct Button<'a, Message, Theme = crate::Theme, Renderer = crate::Renderer>
-where
-    Renderer: crate::core::Renderer,
+pub struct Button<
+    'a,
+    Message,
+    W = crate::Element<'a, Message>,
+    Theme = crate::Theme,
+> where
     Theme: Catalog,
 {
-    content: Element<'a, Message, Theme, Renderer>,
+    content: W,
     on_press: Option<OnPress<'a, Message>>,
     on_focus: Option<Message>,
     on_blur: Option<Message>,
@@ -124,16 +131,13 @@ impl<Message: Clone> OnPress<'_, Message> {
     }
 }
 
-impl<'a, Message, Theme, Renderer> Button<'a, Message, Theme, Renderer>
+impl<'a, Message, W, Theme> Button<'a, Message, W, Theme>
 where
-    Renderer: crate::core::Renderer,
     Theme: Catalog,
 {
     /// Creates a new [`Button`] with the given content.
-    pub fn new(
-        content: impl Into<Element<'a, Message, Theme, Renderer>>,
-    ) -> Self {
-        let content = content.into();
+    pub fn new(content: W) -> Self {
+        let content = content;
 
         Button {
             content,
@@ -269,10 +273,16 @@ impl operation::Focusable for State {
     }
 }
 
-impl<'a, Message, Theme, Renderer> Widget<Message, Theme, Renderer>
-    for Button<'a, Message, Theme, Renderer>
+impl<'a, Message, W, Theme> Meta for Button<'a, Message, W, Theme> where
+    Theme: Catalog
+{
+}
+
+impl<'a, Message, W, Theme, Renderer> Widget<Message, Theme, Renderer>
+    for Button<'a, Message, W, Theme>
 where
     Message: 'a + Clone,
+    W: Widget<Message, Theme, Renderer>,
     Renderer: 'a + crate::core::Renderer,
     Theme: Catalog,
 {
@@ -287,7 +297,7 @@ where
     fn diff(&mut self, tree: &mut Tree) {
         tree.diff_children(std::slice::from_mut(&mut self.content));
 
-        let size = self.content.as_widget().size();
+        let size = self.content.size();
         self.width = self.width.stack(size.width);
         self.height = self.height.stack(size.height);
     }
@@ -304,26 +314,26 @@ where
         tree: &mut Tree,
         renderer: &Renderer,
         limits: &layout::Limits,
-    ) -> layout::Node {
+    ) {
         layout::padded(
+            tree,
             limits,
             self.width,
             self.height,
             self.padding,
-            |limits| {
-                self.content.as_widget_mut().layout(
-                    &mut tree.children[0],
-                    renderer,
-                    limits,
-                )
+            |tree, limits| {
+                self.content.layout(tree, renderer, limits);
+
+                tree.size
             },
-        )
+        );
     }
 
     fn operate(
         &mut self,
         tree: &mut Tree,
-        layout: Layout<'_>,
+        layout: Layout,
+        viewport: &Rectangle,
         renderer: &Renderer,
         operation: &mut dyn Operation,
     ) {
@@ -332,14 +342,13 @@ where
             operation.focusable(self.id.as_ref(), layout.bounds(), state);
         }
 
-        operation.container(None, layout.bounds());
+        operation.container(None, layout.bounds(), viewport);
         operation.traverse(&mut |operation| {
-            self.content.as_widget_mut().operate(
-                &mut tree.children[0],
-                layout.children().next().unwrap(),
-                renderer,
-                operation,
-            );
+            let (layout, tree) =
+                layout.iter_mut(&mut tree.children).next().unwrap();
+
+            self.content
+                .operate(tree, layout, viewport, renderer, operation);
         });
     }
 
@@ -347,16 +356,19 @@ where
         &mut self,
         tree: &mut Tree,
         event: &Event,
-        layout: Layout<'_>,
+        layout: Layout,
         cursor: mouse::Cursor,
         renderer: &Renderer,
         shell: &mut Shell<'_, Message>,
         viewport: &Rectangle,
     ) {
-        self.content.as_widget_mut().update(
-            &mut tree.children[0],
+        let (content_layout, content_tree) =
+            layout.iter_mut(&mut tree.children).next().unwrap();
+
+        self.content.update(
+            content_tree,
             event,
-            layout.children().next().unwrap(),
+            content_layout,
             cursor,
             renderer,
             shell,
@@ -505,12 +517,12 @@ where
         renderer: &mut Renderer,
         theme: &Theme,
         _style: &renderer::Style,
-        layout: Layout<'_>,
+        layout: Layout,
         cursor: mouse::Cursor,
         viewport: &Rectangle,
     ) {
         let bounds = layout.bounds();
-        let content_layout = layout.children().next().unwrap();
+        let (layout, tree) = layout.iter(&tree.children).next().unwrap();
         let style =
             theme.style(&self.class, self.status.unwrap_or(Status::Disabled));
 
@@ -537,14 +549,14 @@ where
             *viewport
         };
 
-        self.content.as_widget().draw(
-            &tree.children[0],
+        self.content.draw(
+            tree,
             renderer,
             theme,
             &renderer::Style {
                 text_color: style.text_color,
             },
-            content_layout,
+            layout,
             cursor,
             &viewport,
         );
@@ -553,7 +565,7 @@ where
     fn mouse_interaction(
         &self,
         _tree: &Tree,
-        layout: Layout<'_>,
+        layout: Layout,
         cursor: mouse::Cursor,
         _viewport: &Rectangle,
         _renderer: &Renderer,
@@ -570,30 +582,23 @@ where
     fn overlay<'b>(
         &'b mut self,
         tree: &'b mut Tree,
-        layout: Layout<'b>,
+        layout: Layout,
         renderer: &Renderer,
         viewport: &Rectangle,
         translation: Vector,
-    ) -> Option<overlay::Element<'b, Message, Theme, Renderer>> {
-        self.content.as_widget_mut().overlay(
-            &mut tree.children[0],
-            layout.children().next().unwrap(),
+        window: Size,
+    ) -> Vec<overlay::Element<'b, Message, Theme, Renderer>> {
+        let (layout, tree) =
+            layout.iter_mut(&mut tree.children).next().unwrap();
+
+        self.content.overlay(
+            tree,
+            layout,
             renderer,
             viewport,
             translation,
+            window,
         )
-    }
-}
-
-impl<'a, Message, Theme, Renderer> From<Button<'a, Message, Theme, Renderer>>
-    for Element<'a, Message, Theme, Renderer>
-where
-    Message: Clone + 'a,
-    Theme: Catalog + 'a,
-    Renderer: crate::core::Renderer + 'a,
-{
-    fn from(button: Button<'a, Message, Theme, Renderer>) -> Self {
-        Self::new(button)
     }
 }
 
