@@ -473,7 +473,7 @@ where
             if self.on_toggle.is_none() {
                 mouse::Interaction::NotAllowed
             } else {
-                self.interaction.unwrap_or_default()
+                self.interaction.clone().unwrap_or_default()
             }
         } else {
             mouse::Interaction::default()

@@ -618,7 +618,7 @@ dependencies = [
 [[package]]
 name = "cosmic-text"
 version = "0.19.0"
-source = "git+https://github.com/airstrike/cosmic-text?branch=dev#8f4bda3d0942ebebeef3f65e328a2a3bf248e09d"
+source = "git+https://github.com/airstrike/cosmic-text?branch=dev#f05c2806a105b44bc9cd19cdff30bd1d544b8e5a"
 dependencies = [
  "bitflags",
  "fontdb",
@@ -861,7 +861,7 @@ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
 [[package]]
 name = "dpi"
 version = "0.1.1"
-source = "git+https://github.com/airstrike/winit.git?branch=unified-titlebar#aec30edb096f7df5c16c3fbda550b49e7713652d"
+source = "git+https://github.com/airstrike/winit.git?branch=dev#655ee96d619eda8a54fdcf520ffa9d686f5e98fa"
 
 [[package]]
 name = "dtor"
@@ -1559,7 +1559,7 @@ dependencies = [
 [[package]]
 name = "iced"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "iced_core",
  "iced_debug",
@@ -1574,7 +1574,7 @@ dependencies = [
 [[package]]
 name = "iced_core"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "bitflags",
  "bytes",
@@ -1593,7 +1593,7 @@ dependencies = [
 [[package]]
 name = "iced_debug"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "iced_core",
  "iced_futures",
@@ -1603,7 +1603,7 @@ dependencies = [
 [[package]]
 name = "iced_futures"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "futures",
  "iced_core",
@@ -1617,7 +1617,7 @@ dependencies = [
 [[package]]
 name = "iced_graphics"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -1646,7 +1646,7 @@ dependencies = [
 [[package]]
 name = "iced_program"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "iced_graphics",
  "iced_runtime",
@@ -1655,7 +1655,7 @@ dependencies = [
 [[package]]
 name = "iced_renderer"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "iced_graphics",
  "iced_vello_cpu",
@@ -1667,7 +1667,7 @@ dependencies = [
 [[package]]
 name = "iced_runtime"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "bytes",
  "iced_core",
@@ -1678,7 +1678,7 @@ dependencies = [
 [[package]]
 name = "iced_selector"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "iced_core",
 ]
@@ -1686,7 +1686,7 @@ dependencies = [
 [[package]]
 name = "iced_test"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "iced_futures",
  "iced_program",
@@ -1702,7 +1702,7 @@ dependencies = [
 [[package]]
 name = "iced_vello_cpu"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "bytemuck",
  "iced_debug",
@@ -1717,7 +1717,7 @@ dependencies = [
 [[package]]
 name = "iced_wgpu"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -1736,7 +1736,7 @@ dependencies = [
 [[package]]
 name = "iced_widget"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "iced_renderer",
  "iced_runtime",
@@ -1751,7 +1751,7 @@ dependencies = [
 [[package]]
 name = "iced_winit"
 version = "0.15.0-dev"
-source = "git+https://github.com/airstrike/iced.git?branch=dev#d6bcaafb7e4f9b89eceb858513cf21a5d8d89f7b"
+source = "git+https://github.com/airstrike/iced.git?branch=dev#9595999f14a33c5455a55d21ad722a65e5b9ebb0"
 dependencies = [
  "arboard",
  "iced_debug",
@@ -3665,7 +3665,7 @@ version = "0.2.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c2499c2d826531388872b2268718aed907a39bd785ab0dcfe57fab26283f92e"
 dependencies = [
- "skrifa 0.42.1",
+ "skrifa 0.44.0",
  "yazi",
  "zeno",
 ]
@@ -4922,7 +4922,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 [[package]]
 name = "winit"
 version = "0.30.13"
-source = "git+https://github.com/airstrike/winit.git?branch=unified-titlebar#aec30edb096f7df5c16c3fbda550b49e7713652d"
+source = "git+https://github.com/airstrike/winit.git?branch=dev#655ee96d619eda8a54fdcf520ffa9d686f5e98fa"
 dependencies = [
  "ahash",
  "android-activity",

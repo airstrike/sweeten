@@ -1721,7 +1721,8 @@ where
                 self.last_mouse_interaction = Some(interaction);
             } else if self
                 .last_mouse_interaction
-                .is_some_and(|last| last != interaction)
+                .as_ref()
+                .is_some_and(|last| *last != interaction)
             {
                 shell.request_redraw();
             }
