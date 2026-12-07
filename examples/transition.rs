@@ -169,8 +169,8 @@ impl App {
     }
 }
 
-fn direction_btn<'a>(
-    direction: &'a Direction,
+fn direction_btn(
+    direction: &Direction,
     is_active: bool,
 ) -> impl Widget<Message> {
     button(text(direction.to_string()))

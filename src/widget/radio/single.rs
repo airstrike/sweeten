@@ -7,6 +7,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; }
 //! # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 //! #
@@ -29,7 +30,7 @@
 //!     All,
 //! }
 //!
-//! fn view(state: &State) -> impl Widget<'_, Message> {
+//! fn view(state: &State) -> impl Widget<Message> {
 //!     let a = Single::new(Choice::A, state.selection)
 //!         .label("A")
 //!         .on_toggle(Message::RadioSelected);
@@ -42,7 +43,7 @@
 //!         .label("All of the above")
 //!         .on_toggle(Message::RadioSelected);
 //!
-//!     column![a, b, all].into()
+//!     column![a, b, all]
 //! }
 //! ```
 use crate::animation::cubic_bezier;

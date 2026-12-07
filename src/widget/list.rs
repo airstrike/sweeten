@@ -218,19 +218,16 @@ where
                                 }
                             } else if let Some(first_visible) =
                                 state.visible.first()
+                                && original < *first_visible
                             {
-                                if original < *first_visible {
-                                    for (tree, i) in tree
-                                        .children
-                                        .iter_mut()
-                                        .zip(&state.visible)
-                                    {
-                                        tree.translation = Vector::new(
-                                            0.0,
-                                            state.offsets[*i]
-                                                + *i as f32 * self.spacing,
-                                        );
-                                    }
+                                for (tree, i) in
+                                    tree.children.iter_mut().zip(&state.visible)
+                                {
+                                    tree.translation = Vector::new(
+                                        0.0,
+                                        state.offsets[*i]
+                                            + *i as f32 * self.spacing,
+                                    );
                                 }
                             }
 
@@ -837,7 +834,7 @@ mod tests {
         },
     );
 
-    fn fixed_item<'a>(_i: usize, _: &'a u8) -> impl Widget<Never, Theme, ()> {
+    fn fixed_item(_i: usize, _: &u8) -> impl Widget<Never, Theme, ()> {
         iced_widget::Space::new().width(100).height(20)
     }
 

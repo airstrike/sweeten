@@ -13,6 +13,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # mod iced { pub mod widget { pub use iced_widget::*; } }
 //! # pub type State = ();
 //! # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -60,6 +61,7 @@ use crate::widget::focus;
 ///
 /// # Example
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } }
 /// # pub type State = ();
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -70,7 +72,7 @@ use crate::widget::focus;
 ///     ButtonPressed,
 /// }
 ///
-/// fn view(state: &State) -> impl Widget<'_, Message> {
+/// fn view(state: &State) -> impl Widget<Message> {
 ///     button("Press me!").on_press(Message::ButtonPressed)
 /// }
 /// ```
@@ -79,6 +81,7 @@ use crate::widget::focus;
 /// be disabled:
 ///
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } }
 /// # pub type State = ();
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -89,7 +92,7 @@ use crate::widget::focus;
 ///     ButtonPressed,
 /// }
 ///
-/// fn view(state: &State) -> impl Widget<'_, Message> {
+/// fn view(state: &State) -> impl Widget<Message> {
 ///     button("I am disabled!")
 /// }
 /// ```
@@ -134,7 +137,7 @@ where
 {
     /// Creates a new [`Button`] with the given content.
     pub fn new(content: W) -> Self {
-        let content = content.into();
+        let content = content;
 
         Button {
             content,
@@ -323,7 +326,7 @@ where
 
                 tree.size
             },
-        )
+        );
     }
 
     fn operate(

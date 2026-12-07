@@ -17,6 +17,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; }
 //! # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 //! #
@@ -31,7 +32,7 @@
 //! }
 //!
 //! fn view(state: &State) -> impl Widget<Message> {
-//!     progress_bar(0.0..=100.0, state.progress).into()
+//!     progress_bar(0.0..=100.0, state.progress)
 //! }
 //! ```
 use crate::animation::cubic_bezier;
@@ -67,6 +68,7 @@ const TRANSITION_DURATION: Duration = Duration::from_millis(150);
 ///
 /// # Example
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; }
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 /// #
@@ -81,7 +83,7 @@ const TRANSITION_DURATION: Duration = Duration::from_millis(150);
 /// }
 ///
 /// fn view(state: &State) -> impl Widget<Message> {
-///     progress_bar(0.0..=100.0, state.progress).into()
+///     progress_bar(0.0..=100.0, state.progress)
 /// }
 /// ```
 pub struct ProgressBar<'a, Message, Theme = crate::Theme>

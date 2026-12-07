@@ -10,6 +10,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # pub type Element<'a, Message> = iced_core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 //! #
 //! use sweeten::widget::text_input;
@@ -21,7 +22,7 @@
 //!     Blurred,
 //! }
 //!
-//! fn view(state: &str) -> impl Widget<'_, Message> {
+//! fn view(state: &str) -> impl Widget<Message> {
 //!     text_input("Type something...", state)
 //!         .on_input(Message::ContentChanged)
 //!         .on_focus(Message::Focused)
@@ -48,6 +49,7 @@ use crate::core::{
 ///
 /// # Example
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; }
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 /// #
@@ -62,10 +64,9 @@ use crate::core::{
 ///     ContentChanged(String)
 /// }
 ///
-/// fn view(state: &State) -> Element<'_, Message> {
+/// fn view(state: &State) -> impl Widget<Message> {
 ///     text_input("Type something here...", &state.content)
 ///         .on_input(Message::ContentChanged)
-///         .into()
 /// }
 ///
 /// fn update(state: &mut State, message: Message) {

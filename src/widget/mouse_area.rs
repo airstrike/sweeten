@@ -8,6 +8,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # pub type State = ();
 //! # pub type Element<'a, Message> = iced::Element<'a, Message>;
 //! use iced::keyboard;
@@ -20,10 +21,9 @@
 //!     Clicked(Point, keyboard::Modifiers),
 //! }
 //!
-//! fn view(state: &State) -> impl Widget<'_, Message> {
+//! fn view(state: &State) -> impl Widget<Message> {
 //!     mouse_area(text("Click me!"))
 //!         .on_press(Message::Clicked)
-//!         .into()
 //! }
 //! ```
 use crate::core::keyboard;
@@ -242,7 +242,7 @@ impl<'a, Message, W> MouseArea<'a, Message, W> {
     /// Creates a [`MouseArea`] with the given content.
     pub fn new(content: W) -> Self {
         MouseArea {
-            content: content.into(),
+            content,
             on_press: None,
             on_release: None,
             on_double_click: None,

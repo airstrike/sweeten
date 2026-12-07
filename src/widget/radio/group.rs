@@ -9,6 +9,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; }
 //! # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 //! #
@@ -46,7 +47,6 @@
 //!     radio(state.selection, Choice::ALL, |choice| choice.label())
 //!         .on_select(Message::Selected)
 //!         .spacing(14.0)
-//!         .into()
 //! }
 //! ```
 use crate::animation::cubic_bezier;
@@ -379,7 +379,7 @@ where
         layout: Layout,
     ) -> Option<usize> {
         layout
-            .iter(&tree_children)
+            .iter(tree_children)
             .enumerate()
             .find(|(i, (layout, _))| {
                 cursor.is_over(layout.bounds()) && self.is_enabled(*i)

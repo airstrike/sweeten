@@ -8,7 +8,9 @@
 //! # Example
 //!
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # pub type Element<'a, Message> = iced::Element<'a, Message>;
+//! use iced::widget::text;
 //! use sweeten::widget::column;
 //! use sweeten::widget::drag::DragEvent;
 //!
@@ -17,11 +19,10 @@
 //!     Reorder(DragEvent),
 //! }
 //!
-//! fn view(items: &[String]) -> Element<'_, Message> {
-//!     column(items.iter().map(|s| s.as_str().into()))
+//! fn view(items: &[String]) -> impl Widget<Message> {
+//!     column(items.iter().map(|s| text(s.as_str())))
 //!         .spacing(5)
 //!         .on_drag(Message::Reorder)
-//!         .into()
 //! }
 //! ```
 
@@ -47,6 +48,7 @@ const DRAG_DEADBAND_DISTANCE: f32 = 5.0;
 ///
 /// # Example
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } }
 /// # pub type State = ();
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -57,12 +59,12 @@ const DRAG_DEADBAND_DISTANCE: f32 = 5.0;
 ///     // ...
 /// }
 ///
-/// fn view(state: &State) -> Element<'_, Message> {
+/// fn view(state: &State) -> impl Widget<Message> {
 ///     column![
 ///         "I am on top!",
 ///         button("I am in the center!"),
 ///         "I am below.",
-///     ].into()
+///     ]
 /// }
 /// ```
 #[allow(missing_debug_implementations)]
@@ -279,7 +281,7 @@ where
         let mut closest_index = 0;
         let mut closest_dist = f32::INFINITY;
 
-        for (i, (child_layout, _)) in layout.iter(&tree_children).enumerate() {
+        for (i, (child_layout, _)) in layout.iter(tree_children).enumerate() {
             let bounds = child_layout.bounds();
             let center = bounds.center();
             let dist = cursor_position.distance(center);
@@ -572,7 +574,7 @@ where
         tree.size = layout::flex::resolve(
             layout::flex::Axis::Vertical,
             renderer,
-            &limits,
+            limits,
             self.width,
             self.height,
             self.padding,
@@ -1238,7 +1240,7 @@ where
     align_y: alignment::Vertical,
 }
 
-impl<'a, Message, Theme, W> Wrapping<'_, Message, Theme, W>
+impl<Message, Theme, W> Wrapping<'_, Message, Theme, W>
 where
     Theme: Catalog,
 {
@@ -1255,7 +1257,7 @@ where
     }
 }
 
-impl<'a, Message, Theme, W> Meta for Wrapping<'_, Message, Theme, W> where
+impl<Message, Theme, W> Meta for Wrapping<'_, Message, Theme, W> where
     Theme: Catalog
 {
 }

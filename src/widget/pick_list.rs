@@ -26,6 +26,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # pub type Element<'a, Message> = iced::Element<'a, Message>;
 //! use sweeten::widget::pick_list;
 //!
@@ -82,6 +83,7 @@
 //! `None` reads as a [`deselect`] entry:
 //!
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # pub type Element<'a, Message> = iced::Element<'a, Message>;
 //! use sweeten::pick_list;
 //! use sweeten::widget::pick_list::{group, option, options};
@@ -142,6 +144,7 @@ use std::f32;
 ///
 /// # Example
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; }
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 /// #
@@ -1144,7 +1147,7 @@ where
                     Text {
                         content: label.clone(),
                         size: text_size,
-                        line_height: line_height,
+                        line_height,
                         font,
                         bounds: Size::new(
                             bounds.width - self.padding.x(),

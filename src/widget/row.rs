@@ -8,7 +8,9 @@
 //! # Example
 //!
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # pub type Element<'a, Message> = iced::Element<'a, Message>;
+//! use iced::widget::text;
 //! use sweeten::widget::row;
 //! use sweeten::widget::drag::DragEvent;
 //!
@@ -17,11 +19,10 @@
 //!     Reorder(DragEvent),
 //! }
 //!
-//! fn view(items: &[String]) -> Element<'_, Message> {
-//!     row(items.iter().map(|s| s.as_str().into()))
+//! fn view(items: &[String]) -> impl Widget<Message> {
+//!     row(items.iter().map(|s| text(s.as_str())))
 //!         .spacing(5)
 //!         .on_drag(Message::Reorder)
-//!         .into()
 //! }
 //! ```
 
@@ -47,6 +48,7 @@ const DRAG_DEADBAND_DISTANCE: f32 = 5.0;
 ///
 /// # Example
 /// ```no_run
+/// # use iced_widget::Widget;
 /// # mod iced { pub mod widget { pub use iced_widget::*; } }
 /// # pub type State = ();
 /// # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
@@ -57,12 +59,12 @@ const DRAG_DEADBAND_DISTANCE: f32 = 5.0;
 ///     // ...
 /// }
 ///
-/// fn view(state: &State) -> Element<'_, Message> {
+/// fn view(state: &State) -> impl Widget<Message> {
 ///     row![
 ///         "I am to the left!",
 ///         button("I am in the middle!"),
 ///         "I am to the right!",
-///     ].into()
+///     ]
 /// }
 /// ```
 #[allow(missing_debug_implementations)]
@@ -305,10 +307,7 @@ where
     }
 }
 
-impl<'a, Message, Theme, W> Meta for Row<'_, Message, Theme, W> where
-    Theme: Catalog
-{
-}
+impl<Message, Theme, W> Meta for Row<'_, Message, Theme, W> where Theme: Catalog {}
 
 // Internal state for drag animations
 #[derive(Debug, Clone)]
@@ -744,7 +743,7 @@ where
                         );
 
                         let child_bounds: Vec<Rectangle> = layout
-                            .iter(&mut tree.children)
+                            .iter(&tree.children)
                             .map(|(l, _)| l.bounds())
                             .collect();
 
@@ -836,7 +835,7 @@ where
                             );
 
                             let child_bounds: Vec<Rectangle> = layout
-                                .iter(&mut tree.children)
+                                .iter(&tree.children)
                                 .map(|(l, _)| l.bounds())
                                 .collect();
 
@@ -1233,7 +1232,7 @@ where
     align_x: alignment::Horizontal,
 }
 
-impl<'a, Message, Theme, W> Wrapping<'_, Message, Theme, W>
+impl<Message, Theme, W> Wrapping<'_, Message, Theme, W>
 where
     Theme: Catalog,
 {
@@ -1253,7 +1252,7 @@ where
     }
 }
 
-impl<'a, Message, Theme, W> Meta for Wrapping<'_, Message, Theme, W> where
+impl<Message, Theme, W> Meta for Wrapping<'_, Message, Theme, W> where
     Theme: Catalog
 {
 }

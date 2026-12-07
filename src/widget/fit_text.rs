@@ -8,6 +8,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; pub use iced_widget::core::Length::Fill; }
 //! # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 //! use iced::Fill;
@@ -381,7 +382,7 @@ where
                     content: self.fragment.to_string(),
                     fit_bounds,
                     font,
-                    line_height: line_height,
+                    line_height,
                     shaping: self.format.shaping,
                     wrapping: self.format.wrapping,
                     ellipsis: self.format.ellipsis,
@@ -417,7 +418,7 @@ where
                     content: &self.fragment,
                     bounds,
                     size: chosen,
-                    line_height: line_height,
+                    line_height,
                     font,
                     align_x: self.format.align_x,
                     align_y: self.format.align_y,
@@ -480,6 +481,7 @@ where
 
 /// Binary-searches `[min_size, max_size]` for the largest font size whose
 /// shaped paragraph fits inside `fit_bounds`.
+#[allow(clippy::too_many_arguments)] // upstream moved `line_height` out of `Format`
 fn fit<P: Paragraph>(
     content: &str,
     fit_bounds: Size,
@@ -499,7 +501,7 @@ fn fit<P: Paragraph>(
             content,
             bounds: fit_bounds,
             size,
-            line_height: line_height,
+            line_height,
             font,
             align_x: format.align_x,
             align_y: format.align_y,

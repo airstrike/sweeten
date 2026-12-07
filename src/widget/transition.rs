@@ -7,6 +7,7 @@
 //!
 //! # Example
 //! ```no_run
+//! # use iced_widget::Widget;
 //! # mod iced { pub mod widget { pub use iced_widget::*; } pub use iced_widget::Renderer; pub use iced_widget::core::*; }
 //! # pub type Element<'a, Message> = iced_widget::core::Element<'a, Message, iced_widget::Theme, iced_widget::Renderer>;
 //! use iced::widget::text;
@@ -15,12 +16,11 @@
 //! struct State { phrase: String }
 //! enum Message {}
 //!
-//! fn view(state: &State) -> Element<'_, Message> {
+//! fn view(state: &State) -> impl Widget<Message> {
 //!     transition::transition(state.phrase.clone(), |s: &String| {
-//!         text(s.clone()).size(24).into()
+//!         text(s.clone()).size(24)
 //!     })
 //!     .direction(Direction::Up)
-//!     .into()
 //! }
 //! ```
 //!

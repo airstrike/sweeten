@@ -51,7 +51,7 @@ where
     W: Widget<Message, Theme, Renderer> + 'a,
 {
     Column {
-        header: header.map(|header| header._boxed()),
+        header: header.map(iced_core::Widget::_boxed),
         view: Box::new(move |data| view(data)._boxed()),
         width: Length::Shrink,
         align_x: alignment::Horizontal::Left,

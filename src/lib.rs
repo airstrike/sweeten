@@ -130,7 +130,7 @@ pub use widget::text_input;
 #[doc(hidden)]
 pub use iced_widget::text;
 
-///
+/// An [`Element`](crate::core::Element) with sweeten's default theme and renderer.
 pub type Element<
     'a,
     Message,
