@@ -9,6 +9,7 @@ use crate::core::overlay;
 use crate::core::renderer;
 use crate::core::text::paragraph;
 use crate::core::text::{self, Text};
+use crate::core::time::Instant;
 use crate::core::touch;
 use crate::core::widget::operation;
 use crate::core::widget::tree::{self, Tree};
@@ -24,7 +25,7 @@ use crate::widget::pick_list::{Anchor, Content, Entry, Options};
 
 use std::convert::Infallible;
 
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 // --- sweeten: disabled items, entries, rich content, keyboard support ---
 
